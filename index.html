@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="src/css/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="stopwatch-card" aria-label="Stopwatch">
+      <header class="card-header">
+        <h1>Stopwatch</h1>
+        <span id="status-badge" class="status-badge" data-state="idle">Ready</span>
+      </header>
+
+      <div class="display-wrapper" role="timer" aria-live="off">
+        <div id="time-display" class="time-display">
+          <span id="hours">00</span><span class="colon">:</span><span id="minutes">00</span><span class="colon">:</span><span id="seconds">00</span><span class="dot">.</span><span id="centiseconds" class="centiseconds">00</span>
+        </div>
+        <p class="lap-preview" id="current-lap-display">Current Lap: 00:00:00.00</p>
+      </div>
+
+      <div class="controls">
+        <button id="start-btn" class="btn btn-primary" type="button">Start</button>
+        <button id="pause-btn" class="btn btn-warning" type="button" disabled>Pause</button>
+        <button id="lap-btn" class="btn btn-secondary" type="button" disabled>Lap</button>
+        <button id="reset-btn" class="btn btn-danger" type="button" disabled>Reset</button>
+      </div>
+
+      <p class="shortcuts-hint">
+        Shortcuts: <kbd>Space</kbd> Start/Pause · <kbd>L</kbd> Lap · <kbd>R</kbd> Reset
+      </p>
+
+      <section class="laps-section" aria-label="Recorded Laps">
+        <div class="laps-header">
+          <h2>Lap Times</h2>
+          <span id="lap-count" class="lap-count">0 laps</span>
+        </div>
+
+        <div id="laps-empty" class="laps-empty">
+          Press <strong>Lap</strong> while the stopwatch is running to record intervals.
+        </div>
+
+        <div class="laps-table-wrapper" id="laps-table-wrapper" hidden>
+          <table class="laps-table">
+            <thead>
+              <tr>
+                <th>Lap</th>
+                <th>Split</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="laps-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="src/js/app.js"></script>
+</body>
+</html>

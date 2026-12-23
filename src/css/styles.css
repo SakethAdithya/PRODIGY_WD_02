@@ -1,0 +1,294 @@
+:root {
+  --bg-deep: #0b0829;
+  --bg-mid: #1a1b66;
+  --bg-accent: #2f6fed;
+  --card-bg: rgba(15, 19, 51, 0.84);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --warning: #f59e0b;
+  --warning-hover: #d97706;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --secondary: #334155;
+  --secondary-hover: #475569;
+  --fastest: #34d399;
+  --slowest: #f87171;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background: radial-gradient(circle at 80% 20%, var(--bg-accent) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+}
+
+.stopwatch-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.card-header h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-muted);
+}
+
+.status-badge[data-state="running"] {
+  background: rgba(52, 211, 153, 0.18);
+  color: var(--fastest);
+}
+
+.status-badge[data-state="paused"] {
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--warning);
+}
+
+.display-wrapper {
+  text-align: center;
+  padding: 1.75rem 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 18px;
+  background: rgba(7, 10, 32, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.time-display {
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  font-size: clamp(2.1rem, 8vw, 3.2rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.centiseconds {
+  font-size: 0.68em;
+  color: #60a5fa;
+}
+
+.colon,
+.dot {
+  opacity: 0.65;
+}
+
+.lap-preview {
+  margin-top: 0.65rem;
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  padding: 0.8rem 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btn-warning {
+  background: var(--warning);
+  color: #111827;
+}
+.btn-warning:hover:not(:disabled) {
+  background: var(--warning-hover);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--secondary-hover);
+}
+
+.btn-danger {
+  background: var(--danger);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger-hover);
+}
+
+.shortcuts-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.shortcuts-hint kbd {
+  display: inline-block;
+  padding: 0.12rem 0.42rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: inherit;
+  font-size: 0.74rem;
+  color: var(--text-primary);
+}
+
+.laps-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.25rem;
+}
+
+.laps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.laps-header h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.lap-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.laps-empty {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 1.25rem 0.5rem;
+}
+
+.laps-table-wrapper {
+  max-height: 220px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: rgba(7, 10, 32, 0.42);
+}
+
+.laps-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.laps-table th,
+.laps-table td {
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+
+.laps-table th {
+  position: sticky;
+  top: 0;
+  background: #10153a;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.laps-table tbody tr {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.laps-table td.mono {
+  font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+}
+
+.lap-fastest {
+  color: var(--fastest);
+  font-weight: 600;
+}
+
+.lap-slowest {
+  color: var(--slowest);
+  font-weight: 600;
+}
+
+.lap-tag {
+  font-size: 0.7rem;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 480px) {
+  .stopwatch-card {
+    padding: 1.35rem;
+  }
+
+  .controls {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
